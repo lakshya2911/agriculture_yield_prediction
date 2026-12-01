@@ -6,11 +6,12 @@ from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import make_column_transformer
 from sklearn.pipeline import make_pipeline
+from pathlib import Path
 
 
 @st.cache_resource
 def train_model():
-    df = pd.read_csv("crop_yield.csv")
+    df = pd.read_csv(Path(__file__).parent / "crop_yield.csv")
     x = df[["Region","Soil_Type","Crop","Rainfall_mm","Temperature_Celsius","Fertilizer_Used","Irrigation_Used","Weather_Condition","Days_to_Harvest"]]
     y = df["Yield_tons_per_hectare"]
 
