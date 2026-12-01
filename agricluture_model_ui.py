@@ -11,7 +11,7 @@ from pathlib import Path
 
 @st.cache_resource
 def train_model():
-    df = pd.read_csv(Path(__file__).parent / "crop_yield.csv")
+    df = pd.read_csv(Path(__file__).parent / "crop_yield.csv.gz")
     x = df[["Region","Soil_Type","Crop","Rainfall_mm","Temperature_Celsius","Fertilizer_Used","Irrigation_Used","Weather_Condition","Days_to_Harvest"]]
     y = df["Yield_tons_per_hectare"]
 
